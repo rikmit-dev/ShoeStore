@@ -1,0 +1,20 @@
+﻿<Page x:Class="ShoeStore.Views.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Чудо Обувь — Заказы" Style="{StaticResource PageStyle}">
+    <DockPanel Margin="8">
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right">
+            <Button x:Name="OpenOrderButton" Content="Состав заказа" Click="OpenOrderButton_Click" />
+            <Button x:Name="DeleteOrderButton" Content="Удалить заказ" Click="DeleteOrderButton_Click" />
+            <Button x:Name="AddOrderButton" Content="Добавить заказ" Style="{StaticResource AccentButtonStyle}" Click="AddOrderButton_Click" />
+        </WrapPanel>
+        <DataGrid x:Name="OrdersDataGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                  MouseDoubleClick="OrdersDataGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding OrderId}" />
+                <DataGridTextColumn Header="Дата заказа" Binding="{Binding OrderDate, StringFormat=dd.MM.yyyy}" />
+                <DataGridTextColumn Header="ФИО клиента" Binding="{Binding Client}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Page>

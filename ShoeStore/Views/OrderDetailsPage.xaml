@@ -1,0 +1,26 @@
+﻿<Page x:Class="ShoeStore.Views.OrderDetailsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Чудо Обувь — Состав заказа" Style="{StaticResource PageStyle}">
+    <DockPanel Margin="8">
+        <WrapPanel x:Name="AdminWrapPanel" DockPanel.Dock="Top">
+            <TextBlock Text="Дата заказа:" VerticalAlignment="Center" />
+            <DatePicker x:Name="OrderDatePicker" Margin="4" DateValidationError="OrderDatePicker_DateValidationError" />
+            <Button x:Name="SaveDateButton" Content="Сохранить дату" Style="{StaticResource AccentButtonStyle}" Click="SaveDateButton_Click" />
+            <Button x:Name="DeleteItemButton" Content="Удалить позицию" Click="DeleteItemButton_Click" />
+        </WrapPanel>
+        <TextBlock x:Name="InfoTextBlock" DockPanel.Dock="Top" Margin="4" />
+        <TextBlock x:Name="TotalTextBlock" DockPanel.Dock="Bottom" Margin="4" FontSize="18" FontWeight="Bold"
+                   HorizontalAlignment="Right" />
+        <DataGrid x:Name="OrderItemsDataGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding Product}" Width="*" />
+                <DataGridTextColumn Header="Производство" Binding="{Binding Manufacturer}" />
+                <DataGridTextColumn Header="Размер" Binding="{Binding Size, StringFormat=0.#}" />
+                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" />
+                <DataGridTextColumn Header="Цена, ₽" Binding="{Binding UnitPrice, StringFormat=N2}" />
+                <DataGridTextColumn Header="Сумма, ₽" Binding="{Binding Total, StringFormat=N2}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Page>

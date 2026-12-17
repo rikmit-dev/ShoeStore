@@ -1,0 +1,28 @@
+﻿<Page x:Class="ShoeStore.Views.CartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Чудо Обувь — Оформление заказа" Style="{StaticResource PageStyle}">
+    <DockPanel Margin="8">
+        <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,6,0,0">
+            <TextBlock x:Name="TotalTextBlock" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <Button x:Name="DecreaseQuantityButton" Content="−" Width="36" Click="DecreaseQuantityButton_Click" ToolTip="Уменьшить количество" />
+            <Button x:Name="IncreaseQuantityButton" Content="+" Width="36" Click="IncreaseQuantityButton_Click" ToolTip="Увеличить количество" />
+            <Button x:Name="RemoveItemButton" Content="Удалить позицию" Click="RemoveItemButton_Click" />
+            <Button x:Name="CancelOrderButton" Content="Отменить заказ" Click="CancelOrderButton_Click" />
+            <Button x:Name="ConfirmOrderButton" Content="Подтвердить заказ" Style="{StaticResource AccentButtonStyle}" Click="ConfirmOrderButton_Click" />
+        </WrapPanel>
+        <WrapPanel x:Name="ClientWrapPanel" DockPanel.Dock="Top">
+            <TextBlock Text="Клиент:" VerticalAlignment="Center" />
+            <ComboBox x:Name="ClientComboBox" Width="320" DisplayMemberPath="Name" SelectedValuePath="Id" />
+        </WrapPanel>
+        <DataGrid x:Name="CartDataGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="Размер" Binding="{Binding Size, StringFormat=0.#}" />
+                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" />
+                <DataGridTextColumn Header="Цена, ₽" Binding="{Binding Price, StringFormat=N2}" />
+                <DataGridTextColumn Header="Сумма, ₽" Binding="{Binding Total, StringFormat=N2}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Page>

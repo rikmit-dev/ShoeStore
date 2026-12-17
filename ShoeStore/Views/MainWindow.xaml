@@ -1,0 +1,29 @@
+﻿<Window x:Class="ShoeStore.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Чудо Обувь — Каталог товаров"
+        Icon="/Images/icon.ico"
+        Width="1000" Height="700" MinWidth="750" MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        Style="{StaticResource WindowStyle}">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Padding="16,8" BorderThickness="0,0,0,3"
+                BorderBrush="{StaticResource AccentBrush}">
+            <DockPanel LastChildFill="False">
+                <Image Source="/Images/logo.png" Height="70" Stretch="Uniform" />
+                <TextBlock x:Name="HeaderTextBlock"
+                           Style="{StaticResource HeaderTextStyle}"
+                           Margin="20,0,0,0" />
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Top">
+                    <TextBlock x:Name="UserTextBlock" HorizontalAlignment="Right" FontSize="16" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="OrdersButton" Content="Заказы" Click="OrdersButton_Click" />
+                        <Button x:Name="CartButton" Click="CartButton_Click" />
+                        <Button x:Name="BackButton" Content="Назад" Style="{StaticResource AccentButtonStyle}" Click="BackButton_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated" />
+    </DockPanel>
+</Window>
